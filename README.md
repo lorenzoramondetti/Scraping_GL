@@ -1,6 +1,6 @@
 <div align="center">
-  <h1>🔎 Estrattore Scoping Review - Pro Edition</h1>
-  <p><b>Software Desktop Open Source per automatizzare l'estrazione di Linee Guida Cliniche da Trip Database, ECRI e Guideline Central.</b></p>
+  <h1>🔎 Scoping Review Extractor - Pro Edition</h1>
+  <p><b>Open Source Desktop Software to automate the extraction of Clinical Guidelines from Trip Database, ECRI, and Guideline Central.</b></p>
   
   ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
   ![License](https://img.shields.io/badge/License-MIT-green.svg)
@@ -11,81 +11,81 @@
 
 ---
 
-## 📖 Descrizione
+## 📖 Description
 
-Questa applicazione desktop, dotata di un'interfaccia grafica (GUI) moderna e intuitiva, permette di estrarre in modo organizzato e automatico i dati (Titolo, Anno, Organizzazione e Link) dai risultati di ricerca delle principali banche dati mondiali di linee guida:
+This desktop application, featuring a modern and intuitive graphical user interface (GUI), allows you to systematically and automatically extract data (Title, Year, Organization, and Link) from search results across the world's leading guideline databases:
 - **Trip Database**
 - **ECRI Guidelines Trust**
 - **Guideline Central**
 
-I risultati estratti vengono meticolosamente puliti, **deduplicati in automatico** e salvati in un comodo file Excel (`.xlsx`), pronti per essere inseriti in uno studio o in una Scoping Review, bypassando completamente l'esfoliante copia-incolla manuale.
+The extracted results are meticulously cleaned, **automatically deduplicated**, and saved into a convenient Excel file (`.xlsx`). They are immediately ready to be included in a study or a Scoping Review, completely bypassing the tedious manual copy-pasting process.
 
 ---
 
-## 🚀 Come avviare il software su Windows
+## 🚀 How to Launch on Windows
 
-1. **Requisiti**: Assicurati di avere [Python](https://www.python.org/downloads/) installato sul tuo computer. Durante l'installazione di Python, non dimenticare di spuntare la casella **"Add python.exe to PATH"**.
-2. **Setup**: Scarica questa repository (`Code -> Download ZIP` oppure clonendola con Git) ed estrai la cartella sul desktop.
-3. **Avvio**: Fai doppio clic sul file esecutivo `run.bat`. La primissima volta scaricherà automaticamente e installerà nel sistema tutte le librerie grafiche e i parser necessari. Nelle esecuzioni successive avvierà subito l'interfaccia.
-
----
-
-## 🛡️ Il Metodo Infallibile: Per aggirare i blocchi dei siti
-
-Le banche dati mediche dispongono di protezioni antibot severe (Cloudflare, CAPTCHA) o richiedono l'autenticazione utente.
-Per garantire un'estrazione con **zero errori al 100%**, il nostro programma lavora unicamente processando le pagine web che **tu** hai precedentemente visualizzato e salvato sul tuo computer tramite un approccio a "congelamento della pagina" (DOM Caching).
-
-Ottenere l'HTML giusto richiede un'estensione browser fondamentale per via della moderna programmazione Angular/React di siti come ECRI o Guideline Central.
-
-### 🔌 L'Estensione browser obbligatoria: SingleFile
-Assicurati di installare **[SingleFile](https://chrome.google.com/webstore/detail/singlefile/mpiodijhokgodhhofbcjdecpffjipkle)** (gratuita per Chrome, Edge o Firefox). Il normale uso del tasto destro "Salva con nome..." salverà solo la struttura della pagina vuota. SingleFile, al clic della sua icona, congelerà la pagina esattamente come la vedono i tuoi occhi prima di scaricarla.
+1. **Requirements**: Make sure you have [Python](https://www.python.org/downloads/) installed on your computer. During the Python installation, do not forget to check the **"Add python.exe to PATH"** box.
+2. **Setup**: Download this repository (`Code -> Download ZIP` or by cloning it with Git) and extract the folder to your desktop.
+3. **Launch**: Double-click the `run.bat` executable file. The very first time it runs, it will automatically download and install all necessary graphical libraries and parsers onto your system. On subsequent runs, the interface will launch instantly.
 
 ---
 
-## 📚 Istruzioni di Estrazione (per ogni singola banca dati)
+## 🛡️ The Bulletproof Method: Bypassing Site Blocks
+
+Medical databases use strict anti-bot protections (Cloudflare, CAPTCHAs) or require user authentication.
+To guarantee **100% error-free extraction**, our program strictly processes web pages that **you** have visually loaded and saved on your computer using a "page freezing" approach (DOM Caching).
+
+Getting the correct HTML requires an essential browser extension, given how modern Single Page Applications (Angular/React) like ECRI or Guideline Central are built.
+
+### 🔌 The Mandatory Browser Extension: SingleFile
+Be sure to install **[SingleFile](https://chrome.google.com/webstore/detail/singlefile/mpiodijhokgodhhofbcjdecpffjipkle)** (free for Chrome, Edge, or Firefox). The standard right-click -> "Save As..." will only save an empty page shell. SingleFile, when its icon is clicked, will perfectly freeze the page exactly as your eyes see it before downloading.
+
+---
+
+## 📚 Extraction Instructions (for each database)
 
 ### 📌 Trip Database
-Questo database supporta il caricamento di `N` file HTML simultanei che il programma unirà autonomamente in un solo Excel.
-1. Fai la ricerca su [Trip Database](https://www.tripdatabase.com/).
-2. Dal menù, seleziona il filtro **"Guidelines"**.
-3. *Opzionale*: Filtra anche per Range di Anno. 
-4. Assicurati che l'ordinamento (Display options in alto a destra) sia **By Date**! (di default è Trip Score).
-5. Trip mostra i risultati diviso in pagine (max 100 per volta). Carica la prima pagina -> premi **SingleFile** per scaricarla. Fai next (pagina 2) -> premi **SingleFile**. Ripeti finché non hai tutti i file HTML in base fissa.
-6. Nel software: usa **"Sfoglia file HTML..."** per selezionarli tutti e premi **ESTRAI E SALVA EXCEL**.
+This database allows you to load `N` simultaneous HTML files, which the software will automatically merge into a single Excel file.
+1. Perform your search on [Trip Database](https://www.tripdatabase.com/).
+2. From the left menu, select the **"Guidelines"** filter.
+3. *Optional*: Filter by Year Range as well. 
+4. Ensure the sorting option (Display options in the top right) is set to **By Date**! (it defaults to Trip Score).
+5. Trip divides results into pages (max 100 per page). Load page 1 -> click **SingleFile** to download. Go to next (page 2) -> click **SingleFile**. Repeat until you have secured all necessary HTML files.
+6. In the software: use **"Browse HTML files..."** to select all of them at once, then press **EXTRACT AND SAVE TO EXCEL**.
 
 ### 📌 ECRI Guidelines Trust
-1. Esegui la tua ricerca su [ECRI](https://guidelines.ecri.org/).
-2. Scorri e, nella casella di drop-down **'Results per page'**, seleziona **'All Results'**.
-3. Scorri fino al fondo estremo della pagina affinché il server si accorga di doverti mandare i restanti risultati.
-4. Clicca l'estensione **SingleFile** per scaricare l'intero mega-file HTML.
-5. Inserisci quell'unico file nel programma per esportarlo su Excel.
+1. Perform your search on [ECRI](https://guidelines.ecri.org/).
+2. Scroll down and, in the **'Results per page'** dropdown, select **'All Results'**.
+3. Scroll all the way to the very bottom of the page to ensure the server feeds you all the remaining results.
+4. Click the **SingleFile** extension to download the massive complete HTML file.
+5. Load that single file into the program to export it to Excel.
 
 ### 📌 Guideline Central
-1. Esegui la tua ricerca su [Guideline Central](https://www.guidelinecentral.com/guidelines/).
-2. Applica i filtri laterali necessari (es. data di pubblicazione).
-3. Continua a scorrere la pagina in basso e premi continuamente il grosso pulsante **"Load More Results"** fino a visualizzare effettivamente e visivamente tutti i documenti sulla pagina.
-4. Premi sull'icona di **SingleFile** per salvare.
-5. Usa l'estratto su questo software.
+1. Perform your search on [Guideline Central](https://www.guidelinecentral.com/guidelines/).
+2. Apply the required sidebar filters (e.g., publication date).
+3. Keep scrolling down the page and repeatedly click the large **"Load More Results"** button until absolutely all documents are loaded and visible on the screen.
+4. Click the **SingleFile** extension icon to save.
+5. Extract using this software.
 
 ---
 
-## 📁 Architettura della Repository
+## 📁 Repository Architecture
 
-- `main_gui.py`: Il cuore dell'interfaccia grafica generata col pacchetto moderno *CustomTkinter*.
-- `estrattore.py`: Legacy script per interagire con extraction engines su layout vecchi originali in PDF. *(Opzionale)*.
-- `run.bat`: Il bootloader di comodo per utenti Windows per il check dei requirements e avvio diretto.
-- `requirements.txt`: Elenco delle librerie virtuali (`customtkinter`, `beautifulsoup4`, `requests`, `pandas`, `openpyxl`).
-- /`scrapers/`:
-  - `ecri.py`: Modulo specializzato nel Parsing dell'astratto DOM e logica deduplicativa per Ecri Institute.
-  - `guideline_central.py`: Logica di mapping e deduplicazione delle Card per Guideline Central.
-  - `trip_database.py`: Universal crawler Engine che sfrutta euristiche (ricerca nidificata nel parent-node) dei metadati, resiliente contro i ridisegnamenti front-end proiettili del Trip.
+- `main_gui.py`: The heart of the graphical interface, generated with the modern *CustomTkinter* package.
+- `estrattore.py`: Legacy script for interacting with extraction engines on older original PDF layouts. *(Optional)*.
+- `run.bat`: A convenient bootloader for Windows users to check requirements and launch directly.
+- `requirements.txt`: List of virtual libraries (`customtkinter`, `beautifulsoup4`, `requests`, `pandas`, `openpyxl`).
+- `/scrapers/`:
+  - `ecri.py`: Module specialized in parsing the DOM abstract tree and deduplication logic for the ECRI Institute.
+  - `guideline_central.py`: Card mapping and deduplication logic for Guideline Central.
+  - `trip_database.py`: Universal crawler engine leveraging heuristics (nested parent-node searches for metadata), highly resilient against bulletproof front-end redesigns by Trip.
 
 ---
 
 ## ⚠️ Disclaimer
-Questo tool costituisce uno scanner automatico di stringhe DOM finalizzato unicamente alla classificazione dei trial/linee guida. Non è un software medicale né fornisce, in nessun modo, suggerimenti, consulti o garanzie sull'utilità medica dei link emessi nel file excel. Tutta la responsabilità del review scientifico o accademico resta strettamente imputabile al ricercatore, non al software.
+This tool acts as an automatic DOM string scanner strictly aimed at the classification of trials/guidelines. It is not medical software, nor does it provide, in any form, suggestions, consultations, or guarantees regarding the medical utility of the links outputted in the excel file. Total responsibility for the scientific or academic review lays strictly with the researcher, not with the software.
 
 ---
 
-## ⚖️ Licenza
-Rilasciato sotto licenza MIT. Siete liberi e caldamente invitati a farne una fork per aggiungere scrapers personalizzati (es: PubMed, Cochrane, ecc).
+## ⚖️ License
+Released under the MIT License. You are free and warmly encouraged to fork it and add custom scrapers (e.g., PubMed, Cochrane, etc.).
