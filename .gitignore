@@ -10,9 +10,7 @@ __pycache__/
 Thumbs.db
 
 # Project folders
-input/
-output/
-pdf_originali/
+# Nessuno, i file di input/output sono gestiti liberamente dall'utente.
 
 # Temporary and extraction files
 *.xlsx
