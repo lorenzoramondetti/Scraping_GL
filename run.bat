@@ -1,7 +1,7 @@
 @echo off
-title Estrattore Scoping Review Pro
+title Guideline Extractor
 echo ==============================================================
-echo        ESTRATTORE SCOPING REVIEW PRO - GUI VERSION
+echo        GUIDELINE EXTRACTOR - GUI VERSION
 echo ==============================================================
 echo.
 echo Controllo e installo i requisiti necessari (potrebbe volerci qualche istante)...

@@ -87,10 +87,13 @@ def extract(html_content):
         if url not in seen:
             seen.add(url)
             results.append({
-                "Titolo": titolo,
-                "Anno": anno,
-                "Organizzazione": org,
-                "Link alla Linea Guida": url
+                "title": titolo,
+                "authors": org,
+                "year": anno, # Già numerico nel codice esistente
+                "date": anno,
+                "url": url,
+                "abstract": "Abstract not found",
+                "source": "ECRI Guidelines Trust"
             })
             
     return results

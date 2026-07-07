@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>🔎 Scoping Review Extractor - Pro Edition</h1>
+  <h1>🔎 Guideline Extractor</h1>
   <p><b>Open Source Desktop Software to automate the extraction of Clinical Guidelines from Trip Database, ECRI, and Guideline Central.</b></p>
   
   ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
@@ -18,7 +18,7 @@ This desktop application, featuring a modern and intuitive graphical user interf
 - **ECRI Guidelines Trust**
 - **Guideline Central**
 
-The extracted results are meticulously cleaned, **automatically deduplicated**, and saved into a convenient Excel file (`.xlsx`). They are immediately ready to be included in a study or a Scoping Review, completely bypassing the tedious manual copy-pasting process.
+The extracted results are meticulously cleaned, **automatically deduplicated**, and saved into a convenient CSV or Excel file (`.csv`, `.xlsx`). The CSV export uses PubMed's standard format, making it fully compatible and immediately ready for import into **Rayyan** or other systematic review tools, completely bypassing the tedious manual copy-pasting process.
 
 ---
 
@@ -83,7 +83,7 @@ This database allows you to load `N` simultaneous HTML files, which the software
 ---
 
 ## ⚠️ Disclaimer
-This tool acts as an automatic DOM string scanner strictly aimed at the classification of trials/guidelines. It is not medical software, nor does it provide, in any form, suggestions, consultations, or guarantees regarding the medical utility of the links outputted in the excel file. Total responsibility for the scientific or academic review lays strictly with the researcher, not with the software.
+This tool acts as an automatic DOM string scanner strictly aimed at the classification of trials/guidelines. It is not medical software, nor does it provide, in any form, suggestions, consultations, or guarantees regarding the medical utility of the links outputted in the exported files. Total responsibility for the scientific or academic review lays strictly with the researcher, not with the software.
 
 ---
 

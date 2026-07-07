@@ -14,8 +14,8 @@ def extract(html_content):
     # L'organizzazione è sotto, "Society of Interventional Radiology"
     # Anno/Data sotto: "Published: Sep 28, 2018"
     
-    # Cerchiamo le "cards" (potrebbero essere <li> o <article> o <div> con classe card/result)
-    cards = soup.find_all(['div', 'li', 'article'], class_=re.compile(r'result|card|list-item', re.I))
+    # Selettore specifico per le card di Guideline Central: hanno classe 'result' ma non vogliamo 'result-count'
+    cards = soup.find_all(['div', 'li', 'article'], class_=lambda c: c and ('result' in c.lower() or 'card' in c.lower()) and 'count' not in c.lower())
     
     if not cards:
         # Fallback basato sui tag <h> e link
@@ -56,10 +56,11 @@ def extract(html_content):
                     
             if len(titolo) > 5:
                 results.append({
-                    "Titolo": titolo,
-                    "Anno": anno,
-                    "Organizzazione": org,
-                    "Link alla Linea Guida": url
+                    "title": titolo,
+                    "year": anno,
+                    "authors": org,
+                    "url": url,
+                    "abstract": "Abstract not found"
                 })
     else:
         for card in cards:
@@ -75,26 +76,51 @@ def extract(html_content):
                 url = 'https://www.guidelinecentral.com' + url
                 
             text_content = card.get_text(" ", strip=True)
-            anno_match = re.search(r'Published:.*?([2]\d{3})', text_content, re.IGNORECASE)
-            anno = anno_match.group(1) if anno_match else ""
-            if not anno:
+            
+            # 1. Trova Data (es. Apr 29, 2023)
+            # Cerchiamo l'intero testo dopo Published:
+            anno = ""
+            anno_match = re.search(r'Published:\s*(.*?)(?:\s+|$)', text_content, re.IGNORECASE)
+            if anno_match:
+                # Esempio: "Apr 29, 2023"
+                anno = anno_match.group(1).strip()
+            
+            # Se la regex non pulisce bene, cerca un pattern data standard
+            if not anno or len(anno) < 4:
+                 anno_match = re.search(r'([A-Za-z]{3}\s+\d{1,2},\s+\d{4})', text_content)
+                 anno = anno_match.group(1) if anno_match else ""
+            
+            if not anno: # Fallback all'anno se tutto il resto fallisce
                 anno_match = re.search(r'\b(20\d{2})\b', text_content)
                 anno = anno_match.group(1) if anno_match else ""
                 
+            # 2. Trova Organizzazione (Authors)
             org = ""
             if "Published" in text_content:
                 try:
+                    # Prendi tra Titolo e Published
                     org_part = text_content.replace(titolo, "").split("Published")[0].strip()
-                    if len(org_part) < 80:
+                    # Rimuovi eventuale rumore (es. "252 results") se rimasto nel testo
+                    org_part = re.sub(r'\d+\s+results?\s*', '', org_part, flags=re.I).strip()
+                    if len(org_part) < 120:
                         org = org_part
                 except:
                     pass
                     
+            # 3. Estrai solo l'anno NUMERICO per il campo year di Rayyan
+            numeric_year = ""
+            if anno:
+                year_match = re.search(r'\b(20\d{2})\b', anno)
+                numeric_year = year_match.group(1) if year_match else ""
+
             results.append({
-                "Titolo": titolo,
-                "Anno": anno,
-                "Organizzazione": org,
-                "Link alla Linea Guida": url
+                "title": titolo,
+                "year": numeric_year,
+                "date": anno, # Data completa originale
+                "authors": org,
+                "url": url,
+                "abstract": "Abstract not found",
+                "source": "Guideline Central"
             })
 
     # Pulizia deduplicati
@@ -102,9 +128,9 @@ def extract(html_content):
     seen = set()
     for r in results:
         # Filtro per falsi positivi
-        if "Logout" in r['Titolo'] or "Cart" in r['Titolo'] or "Filters" in r['Titolo']: continue
-        if r['Link alla Linea Guida'] not in seen:
-            seen.add(r['Link alla Linea Guida'])
+        if "Logout" in r['title'] or "Cart" in r['title'] or "Filters" in r['title']: continue
+        if r['url'] not in seen:
+            seen.add(r['url'])
             clean.append(r)
             
     return clean

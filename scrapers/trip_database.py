@@ -64,18 +64,21 @@ def extract(html_content):
             parent = parent.parent
             
         results.append({
-            "Titolo": title,
-            "Anno": anno,
-            "Organizzazione": org,
-            "Link alla Linea Guida": url
+            "title": title,
+            "year": anno, # Già numerico nel codice esistente
+            "date": anno, 
+            "authors": org,
+            "url": url,
+            "abstract": "Abstract not found",
+            "source": "Trip Database"
         })
         
     # Deduplica i risultati tramite il link (se nella pagina un link appare 2 volte, lo conta 1)
     unique_results = []
     seen = set()
     for r in results:
-        if r['Link alla Linea Guida'] not in seen:
-            seen.add(r['Link alla Linea Guida'])
+        if r['url'] not in seen:
+            seen.add(r['url'])
             unique_results.append(r)
             
     return unique_results

@@ -13,13 +13,13 @@ ctk.set_default_color_theme("blue")
 
 TRANSLATIONS = {
     "it": {
-        "title": "Scoping Review Extractor Pro - Zero Errori",
+        "title": "Guideline Extractor",
         "site_label": "1. Seleziona la Fonte:",
         "file_label": "2. Seleziona il File HTML:",
         "btn_browse": "Sfoglia file HTML...",
         "no_file": "Nessun file selezionato.",
         "files_ready": "{} file selezionati (pronti all'unione)",
-        "btn_extract": "🚀 ESTRAI E SALVA EXCEL",
+        "btn_extract": "🚀 ESTRAI E SALVA",
         "trip_link": "🌍 Clicca qui per aprire il sito di Trip Database",
         "ecri_link": "🌍 Clicca qui per aprire il sito di ECRI",
         "gc_link": "🌍 Clicca qui per aprire il sito di Guideline Central",
@@ -36,8 +36,9 @@ TRANSLATIONS = {
         "save_cancel": "Salvataggio annullato dall'utente.",
         "save_success_log": "✅ Fatto! Risultati salvati in: {}",
         "save_success_box": "Estrazione completata con successo!\nSalvati {} risultati in {}",
-        "save_error": "Errore nel salvare il file Excel: {}",
-        "save_dialog_title": "Scegli dove salvare i risultati uniti",
+        "save_error": "Errore nel salvare il file: {}",
+        "save_dialog_title": "Scegli dove salvare i risultati",
+        "format_label": "3. Formato di Esportazione:",
         
         "inst_ecri": (
             "📌 ISTRUZIONI PER ECRI:\n\n"
@@ -68,13 +69,13 @@ TRANSLATIONS = {
         )
     },
     "en": {
-        "title": "Scoping Review Extractor Pro - Zero Errors",
+        "title": "Guideline Extractor",
         "site_label": "1. Select Source:",
         "file_label": "2. Select HTML File(s):",
         "btn_browse": "Browse HTML files...",
         "no_file": "No files selected.",
         "files_ready": "{} files selected (ready to merge)",
-        "btn_extract": "🚀 EXTRACT AND SAVE TO EXCEL",
+        "btn_extract": "🚀 EXTRACT AND SAVE",
         "trip_link": "🌍 Click here to open Trip Database",
         "ecri_link": "🌍 Click here to open ECRI Guidelines Trust",
         "gc_link": "🌍 Click here to open Guideline Central",
@@ -91,8 +92,9 @@ TRANSLATIONS = {
         "save_cancel": "Save operation cancelled by user.",
         "save_success_log": "✅ Done! Results saved to: {}",
         "save_success_box": "Extraction completed successfully!\nSaved {} results in {}",
-        "save_error": "Error saving Excel file: {}",
-        "save_dialog_title": "Choose where to save the merged results",
+        "save_error": "Error saving file: {}",
+        "save_dialog_title": "Choose where to save results",
+        "format_label": "3. Export Format:",
         
         "inst_ecri": (
             "📌 INSTRUCTIONS FOR ECRI:\n\n"
@@ -209,15 +211,23 @@ class App(ctk.CTk):
         # === 3. SELEZIONE FILE HTML ===
         self.label_file = ctk.CTkLabel(self.main_frame, text=self.t["file_label"], font=ctk.CTkFont(size=14, weight="bold"))
         self.label_file.grid(row=4, column=0, padx=20, pady=(15, 5), sticky="w")
-
+ 
         self.btn_browse = ctk.CTkButton(self.main_frame, text=self.t["btn_browse"], command=self.browse_html)
         self.btn_browse.grid(row=4, column=1, padx=20, pady=(15, 5), sticky="w")
         
+        # === 4. SELEZIONE FORMATO ===
+        self.label_format = ctk.CTkLabel(self.main_frame, text=self.t["format_label"], font=ctk.CTkFont(size=14, weight="bold"))
+        self.label_format.grid(row=5, column=0, padx=20, pady=(15, 5), sticky="w")
+
+        self.combo_format = ctk.CTkComboBox(self.main_frame, values=["CSV (PubMed / Rayyan compatibile)", "Excel (.xlsx)"], width=300)
+        self.combo_format.grid(row=5, column=1, padx=20, pady=(15, 5), sticky="w")
+        self.combo_format.set("CSV (PubMed / Rayyan compatibile)")
+
         self.lbl_selected_file = ctk.CTkLabel(self.main_frame, text=self.t["no_file"], text_color="gray")
-        self.lbl_selected_file.grid(row=5, column=1, padx=20, pady=0, sticky="w")
+        self.lbl_selected_file.grid(row=6, column=1, padx=20, pady=0, sticky="w")
         self.selected_html_paths = []
 
-        # === 4. AZIONE ===
+        # === 5. AZIONE ===
         self.btn_extract = ctk.CTkButton(
             self.main_frame, 
             text=self.t["btn_extract"], 
@@ -229,12 +239,12 @@ class App(ctk.CTk):
             hover_color="darkgreen", 
             command=self.start_extraction
         )
-        self.btn_extract.grid(row=6, column=0, columnspan=2, padx=20, pady=(30, 10))
+        self.btn_extract.grid(row=7, column=0, columnspan=2, padx=20, pady=(30, 10))
 
-        # === 5. LOG & INFO ===
+        # === 6. LOG & INFO ===
         self.log_box = ctk.CTkTextbox(self.main_frame, height=200)
-        self.log_box.grid(row=7, column=0, columnspan=2, padx=20, pady=(10, 20), sticky="nsew")
-        self.main_frame.grid_rowconfigure(7, weight=1)
+        self.log_box.grid(row=8, column=0, columnspan=2, padx=20, pady=(10, 20), sticky="nsew")
+        self.main_frame.grid_rowconfigure(8, weight=1)
 
         # Initial instruction update
         self.combo_site.set("Trip Database")
@@ -254,6 +264,7 @@ class App(ctk.CTk):
         self.label_site.configure(text=self.t["site_label"])
         self.label_file.configure(text=self.t["file_label"])
         self.btn_browse.configure(text=self.t["btn_browse"])
+        self.label_format.configure(text=self.t["format_label"])
         
         # Aggiorna contatore stringa selezionati
         if not self.selected_html_paths:
@@ -362,7 +373,7 @@ class App(ctk.CTk):
         unique_results = []
         seen_links = set()
         for res in all_results:
-            link = res.get("Link alla Linea Guida", "")
+            link = res.get("url", "")
             if not link or link not in seen_links:
                 if link:
                     seen_links.add(link)
@@ -370,11 +381,17 @@ class App(ctk.CTk):
 
         self.log(self.t["log_totals"].format(len(unique_results), len(self.selected_html_paths)))
         
-        default_name = f"Estrazione_{site.replace(' ', '_')}.xlsx"
+        export_format = self.combo_format.get()
+        is_csv = "CSV" in export_format
+        
+        ext = ".csv" if is_csv else ".xlsx"
+        ftypes = [("CSV files", "*.csv")] if is_csv else [("Excel files", "*.xlsx")]
+        default_name = f"Estrazione_{site.replace(' ', '_')}{ext}"
+        
         save_path = filedialog.asksaveasfilename(
-            defaultextension=".xlsx",
+            defaultextension=ext,
             initialfile=default_name,
-            filetypes=[("Excel files", "*.xlsx")],
+            filetypes=ftypes,
             title=self.t["save_dialog_title"]
         )
         
@@ -384,8 +401,45 @@ class App(ctk.CTk):
             return
             
         try:
-            df = pd.DataFrame(unique_results)
-            df.to_excel(save_path, index=False)
+            final_data = []
+            for idx, res in enumerate(unique_results):
+                authors = res.get("authors", "")
+                first_author = authors.split(",")[0].strip() if "," in authors else authors.split("&")[0].strip() if "&" in authors else authors
+                pub_year = res.get("year", "")
+                source = res.get("source", "")
+                title = res.get("title", "")
+                url = res.get("url", "")
+                abstract = res.get("abstract", "Abstract not found")
+                
+                # Costruiamo una citazione in stile PubMed
+                citation = f"{source}. {pub_year if pub_year else 'n.d.'}. Available from: {url}"
+                
+                row = {
+                    "PMID": 100000 + idx + 1,
+                    "Title": title,
+                    "Authors": authors,
+                    "Citation": citation,
+                    "First Author": first_author,
+                    "Journal/Book": source,
+                    "Publication Year": pub_year,
+                    "Create Date": res.get("date", pub_year),
+                    "PMCID": "",
+                    "NIHMS ID": "",
+                    "DOI": url,
+                    "Abstract": abstract,
+                    "URL": url
+                }
+                final_data.append(row)
+            
+            df = pd.DataFrame(final_data)
+            cols = ["PMID", "Title", "Authors", "Citation", "First Author", "Journal/Book", "Publication Year", "Create Date", "PMCID", "NIHMS ID", "DOI", "Abstract", "URL"]
+            df = df[cols]
+            
+            if is_csv:
+                df.to_csv(save_path, index=False, encoding='utf-8')
+            else:
+                df.to_excel(save_path, index=False)
+                
             self.log(self.t["save_success_log"].format(save_path))
             messagebox.showinfo("Success", self.t["save_success_box"].format(len(unique_results), os.path.basename(save_path)))
         except Exception as e:
